@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+out/
+*.user
+*.aux
+*.log
+*.xdv
+*.synctex.gz
+*.ttf
+*.otf
+.env
+.env.*

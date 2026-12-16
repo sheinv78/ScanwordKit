@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\pagestyle{empty}
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\hoffset}{-1in}
+\setlength{\voffset}{-1in}
+\newbox\cluebox
+\newbox\textbox
+\newdimen\widest
+\newcount\glyphid
+\def\letter#1#2#3{\begingroup\solutionface
+\glyphid=\XeTeXcharglyph#3\relax
+\setbox\textbox=\hbox{\char#3}%
+\hbox to0pt{%
+\kern\dimexpr#1bp-(\wd\textbox+\XeTeXglyphbounds1\glyphid-\XeTeXglyphbounds3\glyphid)/2\relax
+\lower\dimexpr#2bp+(\XeTeXglyphbounds2\glyphid-\XeTeXglyphbounds4\glyphid)/2\relax
+\box\textbox\hss}\endgroup}
+\def\sheet{\shipout\vbox\bgroup\offinterlineskip\special{papersize=210mm,297mm}\hbox\bgroup}
+\def\finishsheet{\egroup\egroup}
+\def\vectorart#1{\special{pdf:content q 1 0 0 -1 0 0 cm #1 Q}}
+\def\at#1#2#3{\hbox to0pt{\kern#1bp\lower#2bp\hbox{#3}\hss}}
+\def\centered#1#2#3{\at{#1}{#2}{\hbox to0pt{\hss#3\hss}}}
+\def\titlebox#1#2#3#4#5{\begingroup
+\setbox\textbox=\hbox{#4#5}%
+\ifdim\wd\textbox>#3bp\relax\errmessage{Title does not fit}\fi
+\at{#1}{#2}{\box\textbox}\endgroup}
+\def\headline#1#2#3#4{\titlebox{#1}{#2}{#3}{\headface}{#4}}
+\def\subtitle#1#2#3#4{\titlebox{#1}{#2}{#3}{\keyface}{#4}}
+\def\word#1{\setbox\textbox=\hbox{#1}%
+\ifdim\wd\textbox>\widest \global\widest=\wd\textbox\fi\box\textbox}
+\def\fit#1#2#3#4#5#6{%
+\ifnum\fits=0
+\global\widest=0pt
+\setbox\cluebox=\vbox{\hsize=#3bp\relax
+#5\parindent=0pt\leftskip=0pt plus 1fil\rightskip=0pt plus 1fil
+\parfillskip=0pt\hbadness=10000\hfuzz=200pt
+\pretolerance=10000\tolerance=10000\linepenalty=150
+\baselineskip=#6bp\relax\lineskiplimit=.3bp\lineskip=.5bp\relax\noindent\phrase\par}%
+\ifdim\widest>#3bp\relax\else
+\ifdim\dimexpr\ht\cluebox+\dp\cluebox\relax>#4bp\relax\else
+\def\fits{1}%
+\hbox to0pt{\kern#1bp\lower\dimexpr#2bp+(\ht\cluebox-\dp\cluebox)/2\relax\box\cluebox\hss}%
+\fi\fi\fi}
+\def\clue#1#2#3#4#5#6{\begingroup
+\def\fits{0}\def\phrase{#6}%
+\def\attempt##1##2{\fit{#1}{#2}{#3}{#4}{##1}{##2}}%
+\attempt\largeclue{9.6}\attempt\mediumclue{9.0}\attempt\smallclue{8.35}%
+\attempt\compactclue{7.75}%
+\ifnum\fits=0 \typeout{COMPACT #5}\fi
+\attempt\tinyclue{7.1}\attempt\lastclue{6.5}%
+\ifnum\fits=0 \errmessage{Clue does not fit: #5}\fi\endgroup}
+\begin{document}
+\font\largeclue="[grid.ttf]" at 9.1bp
+\font\mediumclue="[grid.ttf]" at 8.5bp
+\font\smallclue="[grid.ttf]" at 7.95bp
+\font\compactclue="[grid.ttf]" at 7.35bp
+\font\tinyclue="[grid.ttf]" at 6.75bp
+\font\lastclue="[grid.ttf]" at 6.15bp
+\font\sectionface="[grid.ttf]" at 12bp
+\font\captionface="[grid.ttf]" at 11bp
+\font\smallnumber="[grid.ttf]" at 9bp
+\font\headface="[title.ttf]" at 22bp
+\font\keyface="[title.ttf]" at 12bp
+\font\answerface="[grid.ttf]" at 15bp
+\font\indexface="[grid.ttf]" at 17bp
